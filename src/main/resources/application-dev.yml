@@ -1,0 +1,15 @@
+# Development profile: loads fake demo data (db/seed) and uses throwaway secrets.
+# Never use these values outside a local machine.
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/seed
+
+eventsphere:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:ZGV2LW9ubHktZXZlbnRzcGhlcmUtand0LXNlY3JldC1jaGFuZ2UtbWUtMTIzNDU2Nzg5MA==}
+    ticket-token-secret: ${TICKET_TOKEN_SECRET:ZGV2LW9ubHktdGlja2V0LXRva2VuLXNlY3JldC1jaGFuZ2UtbWUtMDAwMDAwMDA=}
+
+logging:
+  level:
+    com.eventsphere: DEBUG

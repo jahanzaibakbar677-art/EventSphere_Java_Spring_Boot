@@ -1,0 +1,22 @@
+spring:
+  cache:
+    type: none          # Redis is not needed for tests; caching is exercised separately
+  flyway:
+    locations: classpath:db/migration
+
+management:
+  health:
+    redis:
+      enabled: false
+
+eventsphere:
+  security:
+    jwt:
+      secret: dGVzdC1vbmx5LWV2ZW50c3BoZXJlLWp3dC1zZWNyZXQta2V5LTAxMjM0NTY3ODk=
+    ticket-token-secret: dGVzdC1vbmx5LXRpY2tldC10b2tlbi1zZWNyZXQta2V5LTAxMjM0NTY3ODk=
+  booking:
+    expiry-job-interval-ms: 3600000
+  notifications:
+    dispatch-interval-ms: 3600000
+  reminders:
+    cron: "-"
